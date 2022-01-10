@@ -1,0 +1,68 @@
+## Memory profiling vs time
+
+The python [memory profile package](https://pypi.org/project/memory-profiler/) can record the memory usage for any program:
+
+```
+mprof run --include-children <command> <flags>
+```
+
+To show the memory-vs-time plot of the last profiled run, simply call `mprof plot`.
+
+## Memory profiling in logs
+
+```
+/**
+ * Returns the current resident set size (physical memory use) measured
+ * in bytes, or zero if the value cannot be determined on this OS.
+ */
+size_t getCurrentRSS( )
+{
+    /* Linux ---------------------------------------------------- */
+    long rss = 0L;
+    FILE* fp = NULL;
+    if ( (fp = fopen( "/proc/self/statm", "r" )) == NULL )
+        return (size_t)0L;      /* Can't open? */
+    if ( fscanf( fp, "%*s%ld", &rss ) != 1 )
+    {
+        fclose( fp );
+        return (size_t)0L;      /* Can't read? */
+    }
+    fclose( fp );
+    return (size_t)rss * (size_t)sysconf( _SC_PAGESIZE);
+}
+```
+
+## CPU profiling by function
+
+Compile with `-pg` flag and use the `perf` tool:
+
+```
+sudo perf record -g <command> <flags>
+```
+
+We can also profile a running program:
+
+```
+sudo perf record -F <frequency in Hz, e.g. 99> -p <process_id> -g -- sleep <duration in seconds, e.g. 30>
+sudo perf record -F 99 -p <pid> -g -- sleep 30
+```
+
+We can then see the time spent per function/subfunction
+
+```
+sudo perf report -g fractal
+```
+
+Alternatively, to get a flat text report:
+
+```
+perf report -n --stdio
+```
+
+Another useful visualization using `perf` output: [Flame Graph](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
+
+## Timestamp profiling
+
+```
+<command> <flags> 2>&1 | ts '[%H:%M:%.S]'
+```
