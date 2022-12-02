@@ -61,6 +61,17 @@ perf report -n --stdio
 
 Another useful visualization using `perf` output: [Flame Graph](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
 
+```
+git clone https://github.com/brendangregg/FlameGraph
+```
+
+```
+perf record -g <command> <flags>
+perf script > out.perf
+../FlameGraph/stackcollapse-perf.pl out.perf > out.perf.folded
+../FlameGraph/flamegraph.pl out.perf.folded > out.svg
+```
+
 ## Timestamp profiling
 
 ```
