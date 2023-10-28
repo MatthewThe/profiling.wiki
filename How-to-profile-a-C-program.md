@@ -3,6 +3,10 @@
 The python [memory profile package](https://pypi.org/project/memory-profiler/) can record the memory usage for any program:
 
 ```
+pip install memory_profiler
+```
+
+```
 mprof run --include-children <command> <flags>
 ```
 
