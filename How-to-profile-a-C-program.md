@@ -11,6 +11,7 @@ mprof run --include-children <command> <flags>
 ```
 
 To show the memory-vs-time plot of the last profiled run, simply call `mprof plot`.
+To save the plot to a file, call `mprof plot -o image.png --backend agg`.
 
 ## Memory profiling in logs
 
