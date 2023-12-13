@@ -11,6 +11,7 @@ mprof run --include-children --backend psutil_pss <command> <flags>
 ```
 
 * To show the memory-vs-time plot of the last profiled run, simply call `mprof plot`.
+* You can compare multiple traces in one plot with `mprof plot mprofile<xxx>.dat mprofile<yyy>.dat`
 * To save the plot to a file, call `mprof plot -o image.png --backend agg`.
 
 ## Memory profiling in logs
