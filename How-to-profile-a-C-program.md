@@ -83,3 +83,5 @@ perf script > out.perf
 ```
 <command> <flags> 2>&1 | ts '[%H:%M:%.S]'
 ```
+
+N.B.: on Ubuntu, you need to have the `moreutils` package installed (`sudo apt install moreutils`).
