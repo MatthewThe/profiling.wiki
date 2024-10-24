@@ -37,3 +37,9 @@ Add the `@profile` as a decorator to the function you want to profile. Then run:
 ```
 kernprof -lv <python_script>
 ```
+
+You can also run the line profiler [inside a jupyter notebook](https://jakevdp.github.io/PythonDataScienceHandbook/01.07-timing-and-profiling.html#Line-By-Line-Profiling-with-%lprun):
+```
+%load_ext line_profiler
+%lprun -f function_to_profile -f subfunction_to_profile function_to_profile(argument1)
+```
