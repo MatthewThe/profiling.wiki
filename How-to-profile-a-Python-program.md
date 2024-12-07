@@ -55,7 +55,7 @@ pip install memory_profiler
 ```
 
 ```
-mprof run --include-children --backend psutil_pss <command> <flags>
+mprof run --include-children --backend psutil_pss --python python <script.py> <flags>
 ```
 
 * To show the memory-vs-time plot of the last profiled run, simply call `mprof plot`.
@@ -65,5 +65,5 @@ mprof run --include-children --backend psutil_pss <command> <flags>
 You can run the memory profiler in line-by-line mode. Add the `@profile` decorator function to each function you want to profile and run
 
 ```
-mprof run --python python <script.py> <flags>
+python -m memory_profiler <script.py> <flags>
 ```
