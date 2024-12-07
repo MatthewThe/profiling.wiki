@@ -43,3 +43,25 @@ You can also run the line profiler [inside a jupyter notebook](https://jakevdp.g
 %load_ext line_profiler
 %lprun -f function_to_profile -f subfunction_to_profile function_to_profile(argument1)
 ```
+
+## Memory profiling vs time
+
+The python [memory profile package](https://pypi.org/project/memory-profiler/) can record the memory usage for any program:
+
+```
+pip install memory_profiler
+```
+
+```
+mprof run --include-children --backend psutil_pss <command> <flags>
+```
+
+* To show the memory-vs-time plot of the last profiled run, simply call `mprof plot`.
+* You can compare multiple traces in one plot with `mprof plot mprofile<xxx>.dat mprofile<yyy>.dat`
+* To save the plot to a file, call `mprof plot -o image.png --backend agg`.
+
+You can run the memory profiler in line-by-line mode. Add the `@profile` decorator function to each function you want to profile and run
+
+```
+mprof run --python python <script.py> <flags>
+```
