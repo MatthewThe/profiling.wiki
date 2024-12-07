@@ -44,6 +44,8 @@ You can also run the line profiler [inside a jupyter notebook](https://jakevdp.g
 %lprun -f function_to_profile -f subfunction_to_profile function_to_profile(argument1)
 ```
 
+# Using memory_profiler
+
 ## Memory profiling vs time
 
 The python [memory profile package](https://pypi.org/project/memory-profiler/) can record the memory usage for any program:
