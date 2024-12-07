@@ -14,12 +14,6 @@ mprof run --include-children --backend psutil_pss <command> <flags>
 * You can compare multiple traces in one plot with `mprof plot mprofile<xxx>.dat mprofile<yyy>.dat`
 * To save the plot to a file, call `mprof plot -o image.png --backend agg`.
 
-For Python programs, you can run the memory profiler in line-by-line mode. Add the `@profile` decorator function to each function you want to profile and run
-
-```
-python -m memory_profiler <python_script.py> <flags>
-```
-
 ## Memory profiling in logs
 
 ```
