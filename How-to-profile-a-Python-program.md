@@ -67,3 +67,7 @@ You can run the memory profiler in line-by-line mode. Add the `@profile` decorat
 ```
 python -m memory_profiler <script.py> <flags>
 ```
+
+# Using memray
+
+Haven't tested this yet, but I've heard good things: https://github.com/bloomberg/memray
